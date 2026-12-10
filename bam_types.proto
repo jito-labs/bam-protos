@@ -46,8 +46,13 @@ message Socket {
 // Used to inform the builder about the current leader state
 message LeaderState {
   uint64 slot = 1;
+  // Deprecated: pre-Alpenglow tick index. Builders do not read it.
   uint32 tick = 2;
   uint32 slot_cu_budget_remaining = 3;
+  // Slot tail hint: microseconds left, from send time, until the validator
+  // stops adding transactions to `slot`. Only the last 100 ms is reported:
+  // 100_000 means 100 ms or more. 0 = under 1 ms, slot over, or not reported.
+  uint32 slot_tail_remaining_us = 4;
 }
 
 // An 'atomic transaction batch' is a bundle of transactions that must be processed together
